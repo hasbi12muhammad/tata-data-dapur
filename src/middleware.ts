@@ -58,6 +58,7 @@ export async function middleware(request: NextRequest) {
     // Public routes — no auth or version check needed
     if (
       pathname === "/login" ||
+      pathname === "/reset-password" ||
       pathname === "/unauthorized" ||
       pathname === "/welcome" ||
       pathname.startsWith("/api/borderpay/")
@@ -96,7 +97,7 @@ export async function middleware(request: NextRequest) {
   } catch {
     // Last-resort: never return 500 from middleware
     const { pathname } = request.nextUrl;
-    if (pathname === "/login" || pathname === "/welcome" || pathname.startsWith("/api/borderpay/")) {
+    if (pathname === "/login" || pathname === "/reset-password" || pathname === "/welcome" || pathname.startsWith("/api/borderpay/")) {
       return NextResponse.next({ request });
     }
     return NextResponse.redirect(new URL("/login", request.url));
